@@ -625,6 +625,109 @@
     font-size: .8rem; font-weight: 500; color: var(--paper); line-height: 1.4;
   }
   .prizes .sw { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); }
+
+  /* ---------- DANH SÁCH THAM DỰ ---------- */
+  .list-meta {
+    margin: 2px 0 0; text-align: center;
+    font-size: .82rem; font-weight: 500; letter-spacing: .02em; line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .list-meta strong {
+    font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1;
+    color: var(--jade-700); vertical-align: -2px; margin: 0 3px;
+  }
+  .people {
+    list-style: none; margin: 2px 0 0; padding: 0; width: 100%;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  }
+  .people:empty { display: none; }
+  .people li {
+    display: inline-flex; align-items: center; gap: 6px;
+    max-width: 100%; padding: 7px 13px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #F7F0DE, #EFE5CD);
+    font-size: .82rem; font-weight: 500; line-height: 1.35; color: var(--ink);
+    overflow-wrap: anywhere; text-align: left;
+  }
+  .people li.won {
+    border-color: rgba(217, 151, 43, .7);
+    background: linear-gradient(180deg, #FBF1D8, #F3E2B6);
+    box-shadow: 0 2px 8px rgba(170, 125, 55, .16);
+  }
+  .people .win-tag {
+    flex: none; padding: 2px 7px; border-radius: 999px;
+    font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: #2A1B05; background: linear-gradient(160deg, #F5CF80, var(--gold)); white-space: nowrap;
+  }
+  .list-note {
+    margin: 0; text-align: center;
+    font-size: .84rem; font-style: italic; line-height: 1.6; color: var(--ink-soft);
+  }
+
+  /* ---------- MÃ QUAY + KẾT QUẢ VÒNG QUAY ---------- */
+  .draw-form {
+    width: 100%; max-width: 380px; margin-top: 2px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  }
+  .draw-input {
+    flex: 1 1 160px; min-width: 0; height: 48px; padding: 0 18px;
+    border-radius: 999px; border: 1px solid rgba(240, 197, 110, .5);
+    background: rgba(8, 28, 22, .55); color: var(--paper);
+    font-family: var(--font-body); font-size: .95rem; font-weight: 500; letter-spacing: .04em;
+    text-align: center; outline: none;
+    -webkit-appearance: none; appearance: none;
+  }
+  .draw-input::placeholder { color: rgba(248, 242, 228, .48); font-weight: 400; letter-spacing: .01em; }
+  .draw-input:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 3px rgba(240, 197, 110, .2); }
+  .draw-input[disabled] { opacity: .5; }
+  .draw-check {
+    flex: none; height: 48px; padding: 0 20px; border-radius: 999px;
+    border: 1px solid rgba(240, 197, 110, .6); background: rgba(240, 197, 110, .1);
+    color: var(--gold-bright);
+    font-family: var(--font-body); font-size: .84rem; font-weight: 600; letter-spacing: .03em;
+    cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .draw-check:hover:not([disabled]) { background: rgba(240, 197, 110, .2); border-color: var(--gold-bright); }
+  .draw-check[disabled] { opacity: .5; cursor: default; }
+  .draw-status {
+    margin: 0; min-height: 1.55em; max-width: 46ch; text-align: center;
+    font-size: .86rem; line-height: 1.6; color: rgba(248, 242, 228, .84);
+  }
+  .draw-status b { color: var(--gold-bright); font-weight: 600; }
+  .draw-status.ok { color: #D7EED4; }
+  .draw-status.ok b { color: var(--gold-bright); }
+  .draw-status.err { color: #F6BDB7; }
+  .draw-status.err b { color: #FFE4DF; }
+  .wheel-holder { transition: opacity .35s ease, filter .35s ease; }
+  .draw-panel.locked .wheel-holder { opacity: .55; filter: saturate(.65); }
+  .draw-panel:not(.locked) .wheel-holder canvas { cursor: pointer; }
+  .draw-panel .btn[disabled] { opacity: .52; box-shadow: none; }
+  .draw-panel .fine { text-align: center; line-height: 1.6; color: rgba(248, 242, 228, .62); }
+  .winners {
+    width: 100%; margin-top: 4px; padding-top: 14px;
+    border-top: 1px dashed rgba(240, 197, 110, .3);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .winners-k {
+    margin: 0; font-size: .62rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+  .winners ul {
+    list-style: none; margin: 0; padding: 0; width: 100%; max-height: 220px;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .winners li {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 12px; border-radius: 11px; text-align: left;
+    background: rgba(248, 242, 228, .07); border: 1px solid rgba(240, 197, 110, .2);
+    font-size: .82rem; line-height: 1.4; color: var(--paper);
+  }
+  .winners li b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  .winners li span { flex: none; font-size: .72rem; font-weight: 600; color: var(--gold-bright); white-space: nowrap; }
+  .winners li.me { border-color: rgba(240, 197, 110, .65); background: rgba(240, 197, 110, .14); }
+
   .confetti {
     position: absolute; top: 34%; z-index: 3; pointer-events: none;
     border-radius: 2px; opacity: 0;
@@ -860,11 +963,24 @@
   html.no-flexgap .gal-track > * + * { margin-left: 12px; }
   html.no-flexgap .when > * + * { margin-left: 16px; }
   html.no-flexgap .draw-panel > * + * { margin-top: 14px; }
+  html.no-flexgap .people { margin-left: -4px; margin-right: -4px; width: calc(100% + 8px); }
+  html.no-flexgap .people > * { margin: 4px; }
+  html.no-flexgap .people li > * + * { margin-left: 6px; }
+  html.no-flexgap .draw-form { margin-left: -4px; margin-right: -4px; width: calc(100% + 8px); }
+  html.no-flexgap .draw-form > * { margin: 4px; }
+  html.no-flexgap .winners > * + * { margin-top: 8px; }
+  html.no-flexgap .winners ul { display: block; }
+  html.no-flexgap .winners ul > * + * { margin-top: 6px; }
+  html.no-flexgap .winners li > * + * { margin-left: 10px; }
 
   @media (max-width: 360px) {
     .draw-panel, .panel { border-radius: 18px; }
     .btn-lg { padding-left: 24px; padding-right: 24px; }
     .prizes li { padding: 8px 9px; gap: 7px; font-size: .74rem; }
+    .draw-input, .draw-check { height: 46px; }
+    .draw-check { padding: 0 16px; }
+    .people li { padding: 6px 11px; font-size: .78rem; }
+    .winners li { padding: 7px 10px; font-size: .78rem; }
   }
   @media (min-width: 600px) {
     .miles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1104,18 +1220,28 @@
 
     <!-- VÒNG QUAY MAY MẮN -->
     <section class="sec" id="rut-tham" aria-labelledby="draw-title">
-      <div class="draw-panel" id="wheelPanel">
+      <div class="draw-panel locked" id="wheelPanel">
         <p class="eyebrow eyebrow-light">Điểm nhấn chương trình</p>
         <h2 class="title title-light" id="draw-title">Rút thăm trúng thưởng</h2>
-        <p class="lead lead-light">Một chút hồi hộp, một chút may mắn để khép lại năm cũ. Chạm vào nút quay để thử vận may ngay trên thiệp nhé.</p>
+        <p class="lead lead-light">Một chút hồi hộp, một chút may mắn để khép lại năm cũ. Nhập số điện thoại bạn đã dùng để xác nhận tham dự để mở khóa vòng quay — mỗi số điện thoại được quay một lần.</p>
+        <form class="draw-form" id="drawForm" novalidate>
+          <label class="sr-only" for="drawPhone">Số điện thoại đã dùng để xác nhận tham dự</label>
+          <input class="draw-input" id="drawPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="Số điện thoại đã đăng ký" aria-describedby="drawStatus">
+          <button class="draw-check" id="drawCheck" type="submit">Kiểm tra mã</button>
+        </form>
+        <p class="draw-status" id="drawStatus" role="status" aria-live="polite">Nhập số điện thoại đã đăng ký để mở khóa lượt quay.</p>
         <div class="wheel-holder">
           <span class="wheel-pointer" aria-hidden="true"></span>
           <canvas id="wheel" width="300" height="300" aria-label="Vòng quay may mắn gồm 6 phần quà">Vòng quay may mắn cần trình duyệt hỗ trợ JavaScript.</canvas>
         </div>
-        <button class="btn btn-gold btn-lg" id="spinBtn" type="button">Quay vòng may mắn</button>
-        <p class="wheel-result" id="wheelResult" role="status" aria-live="polite">Chạm “Quay” để bắt đầu</p>
+        <p class="wheel-result" id="wheelResult" role="status" aria-live="polite">Vòng quay đang khóa</p>
+        <button class="btn btn-gold btn-lg" id="spinBtn" type="button" disabled>Quay vòng may mắn</button>
         <ul class="prizes" id="prizes" aria-label="Các phần quà"></ul>
-        <p class="fine" style="color:rgba(248,242,228,.62)">Kết quả trên thiệp mang tính thử vận may — phần quà chính thức sẽ được trao tại buổi tiệc.</p>
+        <div class="winners" id="winnersWrap" hidden>
+          <p class="winners-k">Những người may mắn</p>
+          <ul id="winners" aria-live="polite"></ul>
+        </div>
+        <p class="fine">Mỗi số điện thoại đã xác nhận tham dự được quay một lần. Kết quả được lưu tự động và cập nhật vào danh sách — phần quà được trao tại buổi tiệc.</p>
       </div>
     </section>
 
@@ -1224,6 +1350,30 @@
         </a>
         <p class="rsvp-note">Phiếu xác nhận chỉ mất chưa đầy một phút.</p>
       </div>
+    </section>
+
+    <svg class="orn" viewBox="0 0 240 24" aria-hidden="true" focusable="false">
+      <line x1="6" y1="12" x2="90" y2="12" stroke="currentColor" stroke-width="1" opacity=".55"/>
+      <line x1="150" y1="12" x2="234" y2="12" stroke="currentColor" stroke-width="1" opacity=".55"/>
+      <circle cx="97" cy="12" r="1.7" fill="currentColor" opacity=".8"/>
+      <circle cx="143" cy="12" r="1.7" fill="currentColor" opacity=".8"/>
+      <g transform="translate(120 12)" fill="currentColor">
+        <ellipse cx="0" cy="-5.8" rx="2.6" ry="5.4" opacity=".78"/>
+        <ellipse cx="0" cy="5.8" rx="2.6" ry="5.4" opacity=".78"/>
+        <ellipse cx="5.8" cy="0" rx="5.4" ry="2.6" opacity=".78"/>
+        <ellipse cx="-5.8" cy="0" rx="5.4" ry="2.6" opacity=".78"/>
+        <circle r="2.2"/>
+      </g>
+    </svg>
+
+    <!-- DANH SÁCH THAM DỰ -->
+    <section class="sec" id="danh-sach" aria-labelledby="list-title">
+      <p class="eyebrow">Danh sách tham dự</p>
+      <h2 class="title" id="list-title">Những người bạn sẽ gặp</h2>
+      <p class="lead">Danh sách được cập nhật tự động mỗi khi có bạn xác nhận tham dự — và ai may mắn trúng quà sẽ được đánh dấu ngay tại đây.</p>
+      <p class="list-meta" id="listMeta" role="status" aria-live="polite">Đang tải danh sách…</p>
+      <ul class="people" id="people" aria-label="Danh sách học viên đã xác nhận tham dự"></ul>
+      <p class="list-note" id="listNote" hidden></p>
     </section>
 
     <svg class="orn" viewBox="0 0 240 24" aria-hidden="true" focusable="false">
@@ -1431,6 +1581,190 @@
     });
   }
 
+  /* ---------- Máy chủ danh sách & vòng quay (Google Apps Script) ---------- */
+  var API_URL = "";
+  var apiSeq = 0;
+  function apiReady() {
+    return !!(API_URL && API_URL.indexOf("http") === 0);
+  }
+  function apiCall(action, params, cb) {
+    if (!apiReady()) {
+      setTimeout(function () { cb({ ok: false, code: "offline", error: "Chưa kết nối máy chủ danh sách." }); }, 0);
+      return;
+    }
+    var settled = false, timer = null, script = null;
+    apiSeq += 1;
+    var cbName = "__ynApiCb_" + new Date().getTime() + "_" + apiSeq;
+    function finish(res) {
+      if (settled) return;
+      settled = true;
+      if (timer) { clearTimeout(timer); }
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (script && script.parentNode) { script.parentNode.removeChild(script); }
+      if (res && typeof res === "object") { cb(res); }
+      else { cb({ ok: false, code: "bad_response", error: "Phản hồi không hợp lệ." }); }
+    }
+    window[cbName] = function (data) { finish(data); };
+    var q = "action=" + encodeURIComponent(action);
+    if (params) {
+      for (var k in params) {
+        if (Object.prototype.hasOwnProperty.call(params, k)) {
+          q += "&" + encodeURIComponent(k) + "=" + encodeURIComponent(String(params[k] == null ? "" : params[k]));
+        }
+      }
+    }
+    q += "&callback=" + cbName + "&_=" + new Date().getTime();
+    script = document.createElement("script");
+    script.async = true;
+    script.onerror = function () { finish({ ok: false, code: "network", error: "Không kết nối được máy chủ danh sách." }); };
+    script.src = API_URL + (API_URL.indexOf("?") >= 0 ? "&" : "?") + q;
+    timer = setTimeout(function () { finish({ ok: false, code: "timeout", error: "Kết nối quá lâu, vui lòng thử lại." }); }, 15000);
+    (document.body || document.documentElement).appendChild(script);
+  }
+  function setRich(el, parts) {
+    if (!el) return;
+    while (el.firstChild) { el.removeChild(el.firstChild); }
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (p && typeof p === "object" && p.b != null) {
+        var b = document.createElement("b");
+        b.textContent = String(p.b);
+        el.appendChild(b);
+      } else {
+        el.appendChild(document.createTextNode(String(p == null ? "" : p)));
+      }
+    }
+  }
+
+  /* ---------- Danh sách tham dự + người may mắn ---------- */
+  var drawState = { phone: "", name: "", spun: false, spunAt: null, eligible: false, prize: null };
+  var checking = false;
+  var peopleEl = $("people"), listMeta = $("listMeta"), listNote = $("listNote");
+  var winnersWrap = $("winnersWrap"), winnersEl = $("winners");
+  var lastList = null, listBusy = false, listHasData = false;
+
+  function markMe() {
+    if (!winnersEl || !winnersEl.children) return;
+    var kids = winnersEl.children;
+    for (var i = 0; i < kids.length; i++) {
+      var li = kids[i];
+      var t = li.getAttribute ? li.getAttribute("data-time") : "";
+      if (drawState.spun && drawState.spunAt && t && t === drawState.spunAt) { li.className = "me"; }
+      else { li.className = ""; }
+    }
+  }
+
+  function renderList(data) {
+    lastList = data;
+    var attendees = data.attendees || [];
+    var winners = data.winners || [];
+    var count = typeof data.count === "number" ? data.count : attendees.length;
+    if (listMeta) {
+      if (count > 0) { setRich(listMeta, ["Đã có ", { b: count }, " bạn xác nhận tham dự"]); }
+      else { listMeta.textContent = "Chưa có bạn nào xác nhận tham dự — bạn sẽ là người đầu tiên chứ?"; }
+    }
+    if (peopleEl) {
+      while (peopleEl.firstChild) { peopleEl.removeChild(peopleEl.firstChild); }
+      for (var i = 0; i < attendees.length; i++) {
+        var a = attendees[i] || {};
+        var li = document.createElement("li");
+        var nm = document.createElement("span");
+        nm.textContent = String(a.name || "Học viên");
+        li.appendChild(nm);
+        if (a.won) {
+          li.className = "won";
+          var tag = document.createElement("span");
+          tag.className = "win-tag";
+          tag.textContent = String(a.won);
+          li.appendChild(tag);
+        }
+        peopleEl.appendChild(li);
+      }
+    }
+    if (winnersWrap && winnersEl) {
+      while (winnersEl.firstChild) { winnersEl.removeChild(winnersEl.firstChild); }
+      for (var j = 0; j < winners.length; j++) {
+        var w = winners[j] || {};
+        var wli = document.createElement("li");
+        if (w.time) { wli.setAttribute("data-time", String(w.time)); }
+        var wb = document.createElement("b");
+        wb.textContent = String(w.name || "Học viên");
+        var ws = document.createElement("span");
+        ws.textContent = String(w.prize || "");
+        wli.appendChild(wb);
+        wli.appendChild(ws);
+        winnersEl.appendChild(wli);
+      }
+      winnersWrap.hidden = winners.length === 0;
+      markMe();
+    }
+  }
+
+  function refreshList(silent) {
+    if (!apiReady()) {
+      if (listMeta) { listMeta.textContent = "Danh sách tham dự sẽ sớm được cập nhật tại đây."; }
+      return;
+    }
+    if (listBusy) return;
+    listBusy = true;
+    if (!silent && !listHasData && listMeta) { listMeta.textContent = "Đang tải danh sách…"; }
+    apiCall("list", null, function (res) {
+      listBusy = false;
+      if (!res || !res.ok) {
+        if (!listHasData) {
+          if (listMeta) { listMeta.textContent = "Chưa tải được danh sách tham dự."; }
+          if (listNote) {
+            listNote.hidden = false;
+            listNote.textContent = "Bạn quay lại sau ít phút nhé — hoặc bấm “Xác nhận tham dự” để thêm tên mình.";
+          }
+        }
+        return;
+      }
+      listHasData = true;
+      if (listNote) { listNote.hidden = true; listNote.textContent = ""; }
+      renderList(res);
+    });
+  }
+
+  function addLocalWinner(name, prize, time) {
+    if (!winnersWrap || !winnersEl) return;
+    var kids = winnersEl.children || [];
+    for (var i = 0; i < kids.length; i++) {
+      if (kids[i].getAttribute && kids[i].getAttribute("data-time") === String(time)) { return; }
+    }
+    var li = document.createElement("li");
+    if (time) { li.setAttribute("data-time", String(time)); }
+    var b = document.createElement("b");
+    b.textContent = String(name);
+    var s = document.createElement("span");
+    s.textContent = String(prize);
+    li.appendChild(b);
+    li.appendChild(s);
+    if (winnersEl.firstChild) { winnersEl.insertBefore(li, winnersEl.firstChild); }
+    else { winnersEl.appendChild(li); }
+    winnersWrap.hidden = false;
+    markMe();
+  }
+
+  function applySpinLocally(name, prize, time) {
+    if (lastList) {
+      var att = lastList.attendees || [];
+      for (var i = 0; i < att.length; i++) {
+        if (att[i] && att[i].name === name && !att[i].won) { att[i].won = prize; break; }
+      }
+      var wins = lastList.winners || [];
+      var dup = false;
+      for (var j = 0; j < wins.length; j++) {
+        if (wins[j] && ((time && wins[j].time === time) || (!time && wins[j].name === name && wins[j].prize === prize))) { dup = true; break; }
+      }
+      if (!dup) { wins.unshift({ name: name, prize: prize, time: time }); }
+      lastList.winners = wins;
+      renderList(lastList);
+    } else {
+      addLocalWinner(name, prize, time);
+    }
+  }
+
   /* ---------- Vòng quay may mắn ---------- */
   var PRIZES = [
     { label: "Giải Đặc biệt", bg: "#E9B553", fg: "#2A1B05" },
@@ -1538,24 +1872,8 @@
         })(c);
       }
     };
-    var finish = function (idx) {
-      rotation = rotation % (Math.PI * 2);
-      spinning = false; spinBtn.disabled = false;
-      resultEl.innerHTML = "";
-      resultEl.appendChild(document.createTextNode("Chúc mừng! Bạn rút được "));
-      var strong = document.createElement("strong"); strong.textContent = PRIZES[idx].label;
-      resultEl.appendChild(strong);
-      resultEl.className = "wheel-result win";
-      spinBtn.textContent = "Quay lại";
-      burstConfetti();
-    };
-    var spin = function () {
-      if (spinning) return;
-      spinning = true; spinBtn.disabled = true;
-      resultEl.className = "wheel-result";
-      resultEl.textContent = "Đang quay...";
+    var animateTo = function (idx, done) {
       var n = PRIZES.length, seg = Math.PI * 2 / n;
-      var idx = Math.floor(Math.random() * n);
       var target = -Math.PI / 2 - (idx + 0.5) * seg;
       var turns = 6 + Math.floor(Math.random() * 3);
       var final = target + turns * Math.PI * 2;
@@ -1570,22 +1888,234 @@
         var ease = 1 - Math.pow(1 - prog, 4);
         rotation = startRot + (final - startRot) * ease;
         drawWheel(rotation);
-        if (prog < 1) { raf(frame); } else { rotation = final; drawWheel(rotation); finish(idx); }
+        if (prog < 1) { raf(frame); } else { rotation = final; drawWheel(rotation); if (done) { done(); } }
       };
       raf(frame);
     };
-    spinBtn.addEventListener("click", spin);
-    canvas.addEventListener("click", spin);
+    var showPrizeOnWheel = function (idx) {
+      var n = PRIZES.length, seg = Math.PI * 2 / n;
+      rotation = (-Math.PI / 2 - (idx + 0.5) * seg) % (Math.PI * 2);
+      drawWheel(rotation);
+    };
+
+    var drawForm = $("drawForm"), drawPhone = $("drawPhone"), drawCheck = $("drawCheck"), drawStatus = $("drawStatus");
+    var setStatus = function (cls, parts) {
+      if (!drawStatus) return;
+      drawStatus.className = "draw-status" + (cls ? " " + cls : "");
+      if (typeof parts === "string") { drawStatus.textContent = parts; }
+      else { setRich(drawStatus, parts); }
+    };
+    var setLocked = function (locked) {
+      if (panel) { panel.className = "draw-panel" + (locked ? " locked" : ""); }
+    };
+    var setSpinBtn = function (enabled, text) {
+      if (!spinBtn) return;
+      spinBtn.disabled = !enabled;
+      spinBtn.textContent = text;
+    };
+    var setResult = function (text) {
+      if (!resultEl) return;
+      resultEl.className = "wheel-result";
+      resultEl.textContent = text;
+    };
+    var setResultRich = function (prefix, label) {
+      if (!resultEl) return;
+      resultEl.innerHTML = "";
+      resultEl.className = "wheel-result win";
+      resultEl.appendChild(document.createTextNode(prefix));
+      var strong = document.createElement("strong");
+      strong.textContent = label;
+      resultEl.appendChild(strong);
+    };
+    var clearMe = function () {
+      if (!winnersEl || !winnersEl.children) return;
+      var kids = winnersEl.children;
+      for (var i = 0; i < kids.length; i++) { kids[i].className = ""; }
+    };
+    var resetDraw = function (msg) {
+      drawState.phone = ""; drawState.name = ""; drawState.spun = false;
+      drawState.spunAt = null; drawState.eligible = false; drawState.prize = null;
+      setLocked(true);
+      setSpinBtn(false, "Quay vòng may mắn");
+      setResult("Vòng quay đang khóa");
+      setStatus("", msg || "Nhập số điện thoại đã đăng ký để mở khóa lượt quay.");
+      clearMe();
+    };
+    var errText = function (res) {
+      var code = res && res.code;
+      if (code === "not_found") { return "Số điện thoại này chưa có trong danh sách xác nhận tham dự. Bạn hãy điền phiếu xác nhận trước nhé."; }
+      if (code === "not_attending") { return "Số điện thoại này đã xác nhận không tham dự được nên chưa thể mở vòng quay."; }
+      if (code === "invalid") { return "Số điện thoại chưa đúng định dạng. Vui lòng nhập lại (ví dụ: 09xxxxxxxx)."; }
+      if (code === "busy") { return "Hệ thống đang bận, bạn thử lại sau vài giây nhé."; }
+      return "Chưa kết nối được máy chủ danh sách. Vui lòng thử lại sau ít phút.";
+    };
+
+    var doCheck = function () {
+      if (checking || spinning) return;
+      if (!apiReady()) {
+        setStatus("err", "Vòng quay sẽ mở khi danh sách xác nhận được kết nối. Vui lòng quay lại sau ít phút.");
+        return;
+      }
+      var raw = drawPhone ? drawPhone.value : "";
+      var digits = String(raw || "").replace(/\D/g, "");
+      if (digits.length < 9 || digits.length > 15) {
+        resetDraw();
+        setStatus("err", "Vui lòng nhập đúng số điện thoại đã dùng để xác nhận tham dự (ví dụ: 09xxxxxxxx).");
+        if (drawPhone && drawPhone.focus) { try { drawPhone.focus(); } catch (e) {} }
+        return;
+      }
+      checking = true;
+      if (drawCheck) { drawCheck.disabled = true; drawCheck.textContent = "Đang kiểm tra…"; }
+      setStatus("", "Đang kiểm tra số điện thoại…");
+      apiCall("check", { phone: digits }, function (res) {
+        checking = false;
+        if (drawCheck) { drawCheck.disabled = false; drawCheck.textContent = "Kiểm tra mã"; }
+        if (!res || !res.ok) {
+          resetDraw();
+          if (drawPhone) { drawPhone.value = ""; }
+          setStatus("err", errText(res));
+          return;
+        }
+        drawState.phone = digits;
+        drawState.name = String(res.name || "bạn");
+        drawState.eligible = true;
+        var idx = (typeof res.prizeIndex === "number" && res.prizeIndex >= 0 && res.prizeIndex < PRIZES.length) ? res.prizeIndex : -1;
+        var label = res.prize ? String(res.prize) : (idx >= 0 ? PRIZES[idx].label : "");
+        if (res.spun) {
+          drawState.spun = true;
+          drawState.spunAt = res.spunAt || null;
+          drawState.prize = label || null;
+          setLocked(false);
+          setSpinBtn(false, "Đã quay");
+          if (idx >= 0) { showPrizeOnWheel(idx); }
+          setResultRich("Bạn đã quay rồi: ", label || "một phần quà");
+          setStatus("ok", ["Xin chào ", { b: drawState.name }, "! Bạn đã quay rồi: ", { b: label || "một phần quà" }, ". Mỗi số điện thoại chỉ được quay một lần."]);
+          markMe();
+        } else {
+          drawState.spun = false; drawState.spunAt = null; drawState.prize = null;
+          setLocked(false);
+          setSpinBtn(true, "Quay vòng may mắn");
+          setResult("Chúc may mắn!");
+          setStatus("ok", ["Xin chào ", { b: drawState.name }, "! Mã hợp lệ — chạm nút bên dưới để quay."]);
+          clearMe();
+        }
+      });
+    };
+
+    var requestSpin = function () {
+      if (spinning) return;
+      if (!apiReady()) {
+        setStatus("err", "Vòng quay sẽ mở khi danh sách xác nhận được kết nối. Vui lòng quay lại sau ít phút.");
+        return;
+      }
+      if (!drawState.eligible || !drawState.phone) {
+        setStatus("err", "Hãy nhập số điện thoại đã xác nhận tham dự và bấm “Kiểm tra mã” trước khi quay nhé.");
+        if (drawPhone && drawPhone.focus) { try { drawPhone.focus(); } catch (e) {} }
+        return;
+      }
+      if (drawState.spun) {
+        if (drawState.prize) {
+          setStatus("ok", ["Bạn đã quay rồi: ", { b: drawState.prize }, ". Mỗi số điện thoại chỉ được quay một lần."]);
+        } else {
+          setStatus("ok", "Bạn đã quay rồi. Mỗi số điện thoại chỉ được quay một lần.");
+        }
+        return;
+      }
+      spinning = true;
+      setSpinBtn(false, "Đang xác nhận…");
+      setResult("Đang xác nhận lượt quay…");
+      setStatus("", "Đang xác nhận lượt quay với máy chủ…");
+      apiCall("spin", { phone: drawState.phone }, function (res) {
+        if (!res || !res.ok) {
+          spinning = false;
+          var code = res && res.code;
+          if (code === "not_found" || code === "not_attending" || code === "invalid") {
+            resetDraw();
+            if (drawPhone) { drawPhone.value = ""; }
+            setStatus("err", errText(res));
+          } else {
+            setSpinBtn(true, "Thử quay lại");
+            setResult("Chúc may mắn!");
+            setStatus("err", errText(res));
+          }
+          return;
+        }
+        var idx = (typeof res.prizeIndex === "number" && res.prizeIndex >= 0 && res.prizeIndex < PRIZES.length) ? res.prizeIndex : 0;
+        var label = res.prize ? String(res.prize) : PRIZES[idx].label;
+        var who = String(res.name || drawState.name || "bạn");
+        drawState.spunAt = res.spunAt || null;
+        if (res.already) {
+          spinning = false;
+          drawState.spun = true;
+          drawState.prize = label;
+          showPrizeOnWheel(idx);
+          setSpinBtn(false, "Đã quay");
+          setResultRich("Bạn đã quay trước đó: ", label);
+          setStatus("ok", ["Bạn đã quay trước đó: ", { b: label }, ". Mỗi số điện thoại chỉ được quay một lần."]);
+          markMe();
+          refreshList(true);
+          return;
+        }
+        setSpinBtn(false, "Đang quay…");
+        setResult("Đang quay…");
+        animateTo(idx, function () {
+          spinning = false;
+          drawState.spun = true;
+          drawState.prize = label;
+          setSpinBtn(false, "Đã quay xong");
+          setResultRich("Chúc mừng! Bạn rút được ", label);
+          burstConfetti();
+          setStatus("ok", ["Chúc mừng ", { b: who }, "! Bạn rút được ", { b: label }, ". Kết quả đã được ghi lại và cập nhật vào danh sách."]);
+          applySpinLocally(who, label, res.spunAt || null);
+          refreshList(true);
+        });
+      });
+    };
+
+    if (drawForm) {
+      drawForm.addEventListener("submit", function (ev) {
+        if (ev && ev.preventDefault) { ev.preventDefault(); }
+        doCheck();
+      });
+    }
+    if (drawPhone) {
+      drawPhone.addEventListener("input", function () {
+        if (spinning || checking) return;
+        var digits = String(drawPhone.value || "").replace(/\D/g, "");
+        if ((drawState.phone && digits !== drawState.phone) || (!digits && (drawState.eligible || drawState.spun))) {
+          resetDraw();
+        }
+      });
+    }
+    spinBtn.addEventListener("click", requestSpin);
+    canvas.addEventListener("click", requestSpin);
     sizeWheel();
     var rz = null;
     window.addEventListener("resize", function () { if (rz) { clearTimeout(rz); } rz = setTimeout(sizeWheel, 150); });
     if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
       document.fonts.ready.then(function () { drawWheel(rotation); });
     }
+    if (!apiReady()) {
+      if (drawPhone) { drawPhone.disabled = true; }
+      if (drawCheck) { drawCheck.disabled = true; }
+      setLocked(true);
+      setSpinBtn(false, "Quay vòng may mắn");
+      setResult("Vòng quay đang khóa");
+      setStatus("", "Vòng quay sẽ mở khi danh sách xác nhận được kết nối. Vui lòng quay lại sau ít phút.");
+    } else {
+      resetDraw();
+    }
   } else if (spinBtn) {
     spinBtn.disabled = true;
     spinBtn.textContent = "Vòng quay cần trình duyệt hỗ trợ";
+    var dpNo = $("drawPhone"), dcNo = $("drawCheck");
+    if (dpNo) { dpNo.disabled = true; }
+    if (dcNo) { dcNo.disabled = true; }
   }
+
+  refreshList(false);
+  setInterval(function () { if (!document.hidden) { refreshList(true); } }, 45000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { refreshList(true); } });
 
   /* ---------- Thư viện ảnh kỷ niệm ---------- */
   var track = $("galTrack");
